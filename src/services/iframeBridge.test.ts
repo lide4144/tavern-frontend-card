@@ -41,13 +41,15 @@ describe("IframeBridge", () => {
     expect(result).toEqual({ type: "LOAD_SAVE_RESULT", requestId: sentCall.requestId, data: null });
   });
 
-  it("ignores messages from different origin", () => {
+  it("processes messages from any origin (parent-side handles origin validation)", async () => {
     const handler = mockAddEventListener.mock.calls[0][1];
-    const spam = vi.fn();
-    bridge.send("LOAD_SAVE").then(spam).catch(() => {});
+    const promise = bridge.send("LOAD_SAVE");
     const sentCall = mockPostMessage.mock.calls[0][0];
-    // Wrong origin — should be ignored
+    // Different origin from iframe — still accepted because iframe-side
+    // origin check was removed (window.location.origin is "null" in Blob URL
+    // production mode, and port differs in dev, so a static check always fails).
     handler({ origin: "http://evil.com", data: { type: "LOAD_SAVE_RESULT", requestId: sentCall.requestId, data: "hacked" } });
-    expect(spam).not.toHaveBeenCalled();
+    const result = await promise;
+    expect(result).toEqual({ type: "LOAD_SAVE_RESULT", requestId: sentCall.requestId, data: "hacked" });
   });
 });
