@@ -1,0 +1,32 @@
+{
+  "name": "openworld-card",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src/ --ext .ts,.vue",
+    "typecheck": "vue-tsc --noEmit",
+    "package": "npm run build && node scripts/package-loader.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5",
+    "pinia": "^3.0",
+    "naive-ui": "^2.40",
+    "zod": "^3.23"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2",
+    "vite": "^6.3",
+    "vue-tsc": "^2.2",
+    "typescript": "~5.7",
+    "eslint": "^9.26",
+    "@typescript-eslint/parser": "^8.32",
+    "unocss": "^66.0",
+    "@unocss/preset-uno": "^66.0",
+    "@unocss/transformer-directives": "^66.0",
+    "naive-ui": "^2.40"
+  }
+}

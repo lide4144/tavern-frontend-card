@@ -1,0 +1,29 @@
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import UnoCSS from "unocss/vite";
+
+export default defineConfig({
+  plugins: [vue(), UnoCSS()],
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  build: {
+    // In production, build to a single JS entry that self-mounts
+    // The HTML is provided by the loader script's Blob URL, not from dist/
+    rollupOptions: {
+      input: "src/main.ts",
+      output: {
+        entryFileNames: "openworld-card.[format].js",
+        format: "iife",
+        name: "OpenWorldCard",
+        inlineDynamicImports: true,
+      },
+    },
+    // Inline all CSS into the JS to make it fully self-contained
+    cssCodeSplit: false,
+  },
+  resolve: {
+    alias: { "@": "/src" },
+  },
+});
