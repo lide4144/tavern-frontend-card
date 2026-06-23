@@ -31,7 +31,7 @@ export class IframeBridge {
     pending.resolve(msg);
   }
 
-  async send(type: string, payload?: Record<string, unknown>): Promise<unknown> {
+  send(type: string, payload?: Record<string, unknown>): Promise<unknown> {
     const requestId = `rq_${++this.requestId}`;
 
     return new Promise((resolve, reject) => {
