@@ -15,7 +15,7 @@ export const PlayerSchema = z.object({
     endurance: z.number().default(10),
     intelligence: z.number().default(10),
     perception: z.number().default(10),
-  }),
+  }).default({}),
 
   combat: z.object({
     hp: z.number().default(100),
@@ -29,13 +29,13 @@ export const PlayerSchema = z.object({
         source: z.string().optional(),
       })
     ).default([]),
-  }),
+  }).default({}),
 
   equipment: z.object({
     weapon: z.string().nullable().default(null),
     armor: z.string().nullable().default(null),
     accessory: z.string().nullable().default(null),
-  }),
+  }).default({}),
 
   inventory: z.array(
     z.object({
@@ -48,7 +48,7 @@ export const PlayerSchema = z.object({
     active: z.array(z.string()).default([]),
     completed: z.array(z.string()).default([]),
     failed: z.array(z.string()).default([]),
-  }),
+  }).default({}),
 });
 
 export type PlayerData = z.infer<typeof PlayerSchema>;
