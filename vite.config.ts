@@ -18,19 +18,22 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
-    // In production, build to a single JS entry that self-mounts
-    // The HTML is provided by the loader script's Blob URL, not from dist/
     rollupOptions: {
+      external: ["vue"],
       input: "src/main.ts",
       output: {
-        entryFileNames: "openworld-card.[format].js",
+        entryFileNames: "openworld-card.iife.js",
         format: "iife",
         name: "OpenWorldCard",
         inlineDynamicImports: true,
+        globals: { vue: "Vue" },
       },
     },
-    // Inline all CSS into the JS to make it fully self-contained
+    // CSS is inlined into the JS bundle — the script runs inside tavern-helper's
+    // iframe, so there's no external HTML to link a stylesheet.
     cssCodeSplit: false,
+    // Vue is external — tavern-helper already loads it from CDN:
+    // https://cdn.jsdelivr.net/npm/vue/dist/vue.runtime.global.prod.min.js
   },
   resolve: {
     alias: { "@": "/src" },

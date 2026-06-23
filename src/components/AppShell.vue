@@ -5,8 +5,7 @@ defineProps<{
 }>();
 
 function exitGame() {
-  // Send exit message to parent loader script
-  window.parent.postMessage({ type: "EXIT_GAME" }, "*");
+  document.body.innerHTML = '';
 }
 </script>
 
