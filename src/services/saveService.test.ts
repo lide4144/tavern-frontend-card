@@ -30,17 +30,28 @@ describe("saveService", () => {
     expect(result.meta.createdAt).toBeGreaterThan(0); // fresh save
   });
 
-  it("handles write errors gracefully", async () => {
+  it("returns new save when bridge send fails", async () => {
+    mockSend.mockRejectedValueOnce(new Error("network error"));
+    const service = createSaveService({ send: mockSend } as any);
+    const result = await service.loadSave();
+    expect(result.meta.createdAt).toBeGreaterThan(0);
+  });
+
+  it("returns true on successful write", async () => {
     mockSend.mockResolvedValueOnce({ type: "WRITE_SAVE_RESULT", ok: true });
     const service = createSaveService({ send: mockSend } as any);
-    const ok = await service.writeSave({} as GameSave);
+    const ok = await service.writeSave({
+      version: 1, player: {} as any, world: {} as any, meta: { lastTickAt: 0, totalPlayTimeMs: 0, createdAt: 0 }, activeCombat: null
+    });
     expect(ok).toBe(true);
   });
 
   it("returns false on write failure", async () => {
     mockSend.mockRejectedValueOnce(new Error("timeout"));
     const service = createSaveService({ send: mockSend } as any);
-    const ok = await service.writeSave({} as GameSave);
+    const ok = await service.writeSave({
+      version: 1, player: {} as any, world: {} as any, meta: { lastTickAt: 0, totalPlayTimeMs: 0, createdAt: 0 }, activeCombat: null
+    });
     expect(ok).toBe(false);
   });
 });
