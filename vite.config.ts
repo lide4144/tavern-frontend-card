@@ -1,9 +1,13 @@
+/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import UnoCSS from "unocss/vite";
 
 export default defineConfig({
   plugins: [vue(), UnoCSS()],
+  test: {
+    environment: "happy-dom",
+  },
   server: {
     port: 5173,
     strictPort: true,
