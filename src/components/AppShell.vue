@@ -5,7 +5,8 @@ defineProps<{
 }>();
 
 function exitGame() {
-  document.body.innerHTML = '';
+  const root = parent.document.getElementById("openworld-root");
+  if (root) root.remove();
 }
 </script>
 
